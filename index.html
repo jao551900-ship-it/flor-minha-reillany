@@ -1,0 +1,124 @@
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Declaração Suprema para Reillany</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Overlay de clique inicial (necessário nos navegadores modernos para liberar o som) -->
+    <div id="tela-inicial" onclick="iniciarSurpresa()">
+        <button class="botao-iniciar">Clique aqui, Reillany ❤️</button>
+    </div>
+
+    <!-- Música de Fundo Instrumentall Romântica -->
+    <audio id="musica-fundo" loop src="https://soundhelix.com"></audio>
+
+    <h1 class="mensagem-amor">Te amo, Reillany</h1>
+
+    <div class="jardim">
+        <div class="flores-wrapper" id="jardim-flores">
+            <!-- A Borboleta será controlada dinamicamente pelo JS -->
+            <div class="borboleta" id="borboleta-magica">
+                <div class="asa asa-esq"></div>
+                <div class="corpo"></div>
+                <div class="asa asa-dir"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function iniciarSurpresa() {
+            // Remove a tela de clique inicial e toca a música
+            document.getElementById('tela-inicial').style.display = 'none';
+            const musica = document.getElementById('musica-fundo');
+            musica.volume = 0.4;
+            musica.play().catch(e => console.log("Áudio bloqueado pelo navegador"));
+
+            const container = document.getElementById('jardim-flores');
+
+            // 1. GERAÇÃO DINÂMICA DAS FLORES
+            const dadosFlores = [
+                { esq: '25%', alt: '250px', rot: '-14deg', scale: '0.85', delay: 0.8 },
+                { esq: '50%', alt: '340px', rot: '0deg', scale: '1.15', delay: 0 },   // Flor do meio (Destino)
+                { esq: '75%', alt: '270px', rot: '12deg', scale: '0.9', delay: 1.4 }
+            ];
+
+            dadosFlores.forEach(f => {
+                const florHTML = document.createElement('div');
+                florHTML.className = 'flor-container';
+                florHTML.style.left = f.esq;
+                florHTML.style.transform = `translateX(-50%) scale(${f.scale})`;
+                florHTML.style.setProperty('--alt-final', f.alt);
+                florHTML.style.setProperty('--rot-caule', f.rot);
+                florHTML.style.setProperty('--delay', `${f.delay}s`);
+
+                florHTML.innerHTML = `
+                    <div class="caule"></div>
+                    <div class="folha f-esq"></div>
+                    <div class="folha f-dir"></div>
+                    <div class="botoes-flor">
+                        <div class="miolo"></div>
+                        <div class="petala p1"></div>
+                        <div class="petala p2"></div>
+                        <div class="petala p3"></div>
+                        <div class="petala p4"></div>
+                        <div class="petala p5"></div>
+                    </div>
+                `;
+                container.appendChild(florHTML);
+            });
+
+            // 2. GERAÇÃO DINÂMICA DE GRAMAS NEON (Fiel à imagem)
+            for (let i = 0; i < 22; i++) {
+                const grama = document.createElement('div');
+                grama.className = 'grama-neon';
+                grama.style.left = `${2 + (i * 4.5) + Math.random() * 2}%`;
+                grama.style.height = `${110 + Math.random() * 160}px`;
+                grama.style.animationDelay = `${Math.random() * 1.5}s`;
+                if (Math.random() > 0.5) grama.classList.add('inverter');
+                container.appendChild(grama);
+            }
+
+            // 3. GERADOR CONTÍNUO DE VAGALUMES (Loop JS infinito)
+            setInterval(() => {
+                criarVagalume(container);
+            }, 300);
+
+            // 4. ATIVAR ANIMAÇÃO INTELIGENTE DA BORBOLETA
+            const borboleta = document.getElementById('borboleta-magica');
+            borboleta.classList.add('animar-voo');
+        }
+
+        // Função JS pura para criar partículas flutuantes com trajetórias únicas
+        function criarVagalume(parent) {
+            const brilho = document.createElement('div');
+            brilho.className = 'particula-brilho';
+            
+            // Posição horizontal aleatória no chão
+            brilho.style.left = `${Math.random() * 100}%`;
+            brilho.style.bottom = '0px';
+            
+            // Tamanho e velocidade aleatórios gerados por JS
+            const tamanho = 3 + Math.random() * 4;
+            brilho.style.width = `${tamanho}px`;
+            brilho.style.height = `${tamanho}px`;
+            
+            // Define propriedades CSS variáveis para controle fino da animação
+            const duracao = 5 + Math.random() * 4;
+            brilho.style.animation = `flutuarParticula ${duracao}s linear forwards`;
+            brilho.style.setProperty('--drift-x', `${-50 + Math.random() * 100}px`);
+
+            parent.appendChild(brilho);
+
+            // Remove o nó da memória do Kali após acabar a animação
+            setTimeout(() => {
+                brilho.remove();
+            }, duracao * 1000);
+        }
+    </script>
+</body>
+</html>
+EOF
